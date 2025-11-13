@@ -1,0 +1,43 @@
+﻿@model Productos
+@{
+}
+
+<h2 class="pb-4 text-center fw-bold">Detalles del Producto</h2>
+
+<div class="row">
+    <div class="col-md-4 text-center">
+        <img src="/img_device/@Model.ImagenUrl" class="img-fluid mb-3" alt="Image" width="250" />
+    </div>
+    <div class="col-md-8">
+        <h3>@Model.Nombre</h3>
+        <p><strong>Precio:</strong> $RD @Model.Precio</p>
+        <button type="button" class="btn btn-warning btn-sm mb-2">
+            Agregar al Carrito <i class="bi bi-cart4"></i>
+        </button>
+
+        <hr />
+
+        <div class="row g-2 mb-5">
+            <div class="row mb-3">
+                Marca
+            </div>
+            <div class="col-sm-9">
+                @Model.Marca
+            </div>
+
+            <div class="row mb-3">
+                Categoría
+            </div>
+            <div class="col-sm-9">
+                @Model.Categoria
+            </div>
+
+            <div class="fw-bold">
+                Descripción
+            </div>
+            <div>
+                @Model.Descripcion
+            </div>
+       </div>
+    </div>
+</div>

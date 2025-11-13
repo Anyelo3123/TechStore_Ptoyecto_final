@@ -1,0 +1,123 @@
+﻿@model List<Productos>
+@{
+    int pageindex = (int)ViewData["PaginaIndex"]!;
+    int Totalpage = (int)ViewData["TotalPages"]!;
+    string search = (string)ViewData["Buscar"]!;
+    string columna = (string)ViewData["Columna"]!;
+    string orderby = (string)ViewData["OrderBy"]!;
+
+    string getArrow(string colum)
+    {
+        if (columna == colum)
+        {
+            if (orderby == "asc")
+            {
+                return "▲";
+            }
+            else
+            {
+                return "▼";
+            }
+        }
+        return "";
+    }
+}
+
+<h2 class="text-center mb-5">Lista de productos electronicos</h2>
+
+<div class="row mb-5">
+    <div class="col">
+        <a class="btn btn-primary" asp-controller="Products" asp-action="Create">Agregar Producto</a>
+    </div>
+    <div class="col">
+        <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" name="buscar" value="@search" placeholder="Buscar por marca o nombre" aria-label="Search" />
+            <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+    </div>
+</div>
+
+<!--Función para ordenar las columnas-->
+<script>
+
+    let orderby = "desc"
+    let columna = "@columna"
+    let CurrentOrderBy = "@orderby"
+   
+    function OrdenarTabla(colum)
+    {
+        if (columna === colum)
+        {
+            if (CurrentOrderBy === "asc")
+            {
+                orderby = "desc"
+            }
+            else
+            {
+                orderby = "asc"
+            }
+        }
+        
+        window.location.href="?buscar=@(search)&columna=" + colum + "&orderBy=" + orderby;
+    }
+</script>
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th style="cursor: pointer;" onclick="OrdenarTabla('Id')">Id @getArrow("Id")</th>
+            <th style="cursor: pointer;" onclick="OrdenarTabla('Nombre')">Nombre @getArrow("Nombre")</th>
+            <th style="cursor: pointer;" onclick="OrdenarTabla('Marca')">Marca @getArrow("Marca")</th>
+            <th style="cursor: pointer;" onclick="OrdenarTabla('Categoria')">Categoria @getArrow("Categoria")</th>
+            <th style="cursor: pointer;" onclick="OrdenarTabla('Precio')">Precio @getArrow("Precio")</th>
+            <th>Imagen</th>
+            <th style="cursor: pointer;" onclick="OrdenarTabla('FechaPublic')">Fecha @getArrow("Fechablic")</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+       @foreach(var producto in Model)
+        {
+            <tr>
+                <td>@producto.Id</td>
+                <td>@producto.Nombre</td>
+                <td>@producto.Marca</td>
+                <td>@producto.Categoria</td>
+                <td>@(producto.Precio)$</td>
+                <td><img src="/img_device/@producto.ImagenUrl" width="100"/></td>
+                <td>@producto.FechaPublic.ToString("dd/MM/yyyy")</td>
+                <td style="white-space:nowrap">
+                    <a class="btn btn-primary btn-sm" asp-controller="Products" asp-action="Editar"
+                       asp-route-id="@producto.Id">Editar</a>
+                    <a class="btn btn-danger btn-sm" asp-controller="Products" asp-action="Borrar"
+                    asp-route-id="@producto.Id" onclick="return confirm('¿Estas seguro de eliminar este producto?')">Borrar</a>
+
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+       @for(int i = 1; i<=Totalpage; i++)
+        {
+            if(i==pageindex)
+            {
+                <li class="page-item active">
+                    <a class="page-link" asp-controller="Products" asp-action="Index" asp-route-pageIndex="@i"
+                    asp-route-buscar="@search" asp-route-columna="@columna" asp-route-Orderby="@orderby"></a>
+                </li>
+            }
+            else
+            {
+                <li class="page-item">
+                    <a class="page-link" asp-controller="Products" asp-action="Index" asp-route-pageIndex="@i">@i</a>
+                </li>
+            }
+        }
+)
+    </ul>
+</nav>

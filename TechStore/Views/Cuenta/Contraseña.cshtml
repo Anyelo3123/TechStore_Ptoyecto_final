@@ -1,0 +1,51 @@
+﻿@model ContraseñaDto
+
+@{
+}
+
+<div class="mx-auto rounded border p-4" style="width: 500px ">
+    <h2 class="text-center mb-3">Editar Contraseña</h2>
+    <hr />
+
+    @if(ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>@ViewBag.ErrorMessage</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    else if(ViewBag.SuccessMessage != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>@ViewBag.SuccessMessage</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+
+    <form method="post">
+        <div class="mb-3">
+            <label for="CurrentPassword" class="form-label">Contraseña Actual</label>
+            <input asp-for="ContraseñaActual" type="password" class="form-control" id="CurrentPassword" />
+            <span asp-validation-for="ContraseñaActual" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label for="NewPassword" class="form-label">Nueva Contraseña</label>
+            <input asp-for="ContraseñaNueva" type="password" class="form-control" id="NewPassword" />
+            <span asp-validation-for="ContraseñaNueva" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label for="ConfirmNewPassword" class="form-label">Confirmar Nueva Contraseña</label>
+            <input asp-for="ConfirmContraseña" type="password" class="form-control" id="ConfirmNewPassword" />
+            <span asp-validation-for="ConfirmContraseña" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="offset-sm-4 col d-grid">
+                <button type="submit" class="btn btn-primary">Actualizar Contraseña</button>
+            </div>
+            <div class="col d-grid">
+                <a class="btn btn-outline-danger" asp-controller="Cuenta" asp-action="Perfil">Cancelar</a>
+            </div>
+        </div>
+    </form>
+</div>

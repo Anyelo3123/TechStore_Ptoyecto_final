@@ -1,19 +1,27 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using TechStore.Context;
 using TechStore.Models;
 
 namespace TechStore.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly AplicacionDBContext context;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(AplicacionDBContext context)
         {
-            _logger = logger;
+            this.context = context;
         }
 
         public IActionResult Index()
+        {
+            var productos = context.productos.OrderByDescending(p => p.Id).Take(4).ToList();
+
+            return View(productos);
+        }
+
+        public IActionResult Bienvenida()
         {
             return View();
         }

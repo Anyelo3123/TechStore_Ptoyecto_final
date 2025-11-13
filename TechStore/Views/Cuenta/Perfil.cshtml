@@ -1,0 +1,138 @@
+﻿@model PerfilDto
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<AplicationUser> UserManager
+@{
+    var appUser = await UserManager.GetUserAsync(User);
+    string userRole = "";
+    if (User.IsInRole("Admin")) userRole = "Administrador";
+    if (User.IsInRole("Vendedor")) userRole = "Vendedor";
+    if (User.IsInRole("Cliente")) userRole = "Cliente";
+
+
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto rounded border p-4">
+        <h2 class="text-center mb-4">Perfil de Usuario</h2>
+        <hr/>
+
+        @if(ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong>@ViewBag.ErrorMessage</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        else if(ViewBag.SuccessMessage != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <strong>@ViewBag.SuccessMessage</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+
+        <div class="row mb-2">
+        <div class="col-sm-4">Nombre</div>
+            <div class="col-sm-8">@appUser?.Nombre</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-sm-4">Email</div>
+            <div class="col-sm-8">@appUser?.Email</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-sm-4">Número</div>
+            <div class="col-sm-8">@appUser?.PhoneNumber</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-sm-4">Dirección</div>
+            <div class="col-sm-8">@appUser?.Direccion</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-sm-4">Rol</div>
+            <div class="col-sm-8">@userRole</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-sm-4">Fecha de ingreso</div>
+            <div class="col-sm-8">@appUser?.FechaIngreso</div>
+        </div>
+
+        <hr />
+
+        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#EditPerfilModal">Editar Perfil</button>
+
+        <div class="text-center">
+            <a asp-controller="Cuenta" asp-action="Contraseña" class="btn btn-primary">Editar Contraseña</a>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="EditPerfilModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">Editar Perfil</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form method="post">
+                <div class="row mb-2">
+                    <label class="col-sm-4 col-form-label">Nombre</label>
+                    <div class="col-sm-8">
+                        <input class="form-control" asp-for="Nombre" />
+                            <span asp-validation-for="Nombre" class="text-danger"></span>"
+                    </div>
+                </div>
+
+                    <div class="row mb-2">
+                        <label class="col-sm-4 col-form-label">Apellido</label>
+                        <div class="col-sm-8">
+                            <input class="form-control" asp-for="Apellido" />
+                            <span asp-validation-for="Apellido" class="text-danger"></span>"
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <label class="col-sm-4 col-form-label">Correo</label>
+                        <div class="col-sm-8">
+                            <input class="form-control" asp-for="Correo" />
+                            <span asp-validation-for="Correo" class="text-danger"></span>"
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <label class="col-sm-4 col-form-label">Número Telefónico</label>
+                        <div class="col-sm-8">
+                            <input class="form-control" asp-for="NumeroTel" />
+                            <span asp-validation-for="NumeroTel" class="text-danger"></span>"
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <label class="col-sm-4 col-form-label">Dirección</label>
+                        <div class="col-sm-8">
+                            <input class="form-control" asp-for="Direccion" />
+                            <span asp-validation-for="Direccion" class="text-danger"></span>"
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="offset-sm-4 col-sm-8">
+                            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                        </div>
+                    </div>
+                
+              </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

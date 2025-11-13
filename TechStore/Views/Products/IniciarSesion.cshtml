@@ -1,0 +1,39 @@
+﻿@{
+
+    ViewData["Title"] = "Inicio de Sesión";
+}
+
+
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<div class="container min-vh-100 d-flex justify-content-center" style="align-items: flex-start; padding-top: 80px;">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 450px;">
+        <h3 class="card-title text-center mb-4">Iniciar Sesión</h3>
+        <form asp-controller="Account" asp-action="IniciarSesion method="post">
+            <div class="mb-3 row">
+                <label for="Username" class="col-sm-4 col-form-label">Usuario</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" id="Username" name="Username" placeholder="Ingresa tu usuario" required>
+                </div>
+            </div>
+            <div class="mb-3 row">
+                <label for="Password" class="col-sm-4 col-form-label">Contraseña</label>
+                <div class="col-sm-8">
+                    <input type="password" class="form-control" id="Password" name="Password" placeholder="********" required>
+                </div>
+            </div>
+            <div class="mb-3 text-center">
+                <button type="submit" class="btn btn-primary w-100">Iniciar Sesión</button>
+            </div>
+            <div class="text-center">
+                <span>¿No tienes cuenta? <a asp-controller="Products" asp-action="Registrar">Regístrate aquí</a></span>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,8 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using TechStore.Models;
 namespace TechStore.Context
 {
-    public class AplicacionDBContext: DbContext
+    public class AplicacionDBContext: IdentityDbContext<AplicationUser>
     {
         public AplicacionDBContext(DbContextOptions<AplicacionDBContext> options):base(options)
         {

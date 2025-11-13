@@ -1,0 +1,87 @@
+﻿@model ProductosDto
+
+@{
+}
+
+<h2 class="text-center mb-5">Editar producto</h2>
+
+<div class="row">
+    <div class="col-md-8 mx-auto rounded-border p-3">
+        
+        <form method="post" enctype="multipart/form-data">
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Id</label>
+                <input class="form-control-plaintext" readonly value="@ViewData["Id"]" />
+                
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Nombre</label>
+                <input class="form-control" asp-for="Nombre" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Marca</label>
+                <input class="form-control" asp-for="Marca" />
+                <span asp-validation-for="Marca" class="text-danger"></span>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Categoria</label>
+                <div class="col-sm-8">
+                    <select class="form-select" asp-for="Categoria">
+                        <option value="">-- Seleccione una categoria --</option>
+                        <option value="Smartphone">Smartphone</option>
+                        <option value="Tablet">Tablet</option>
+                        <option value="Computadoras">Computadoras</option>
+                        <option value="Smartwatch">Smartwatch</option>
+                        <option value="Camaras">Camaras</option>
+                    </select>
+
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Precio</label>
+                <input class="form-control" asp-for="Precio" />
+                <span asp-validation-for="Precio" class="text-danger"></span>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Descripción</label>
+                <input class="form-control" asp-for="Descripcion" />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Img</label>
+                <div class="offset-sm-4 col-sm-8">
+                    <img src="~/img_device/@ViewData["ImagenUrl"]" alt="Producto" width="150" />
+                </div> 
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Img</label>
+                <input class="form-control" asp-for="ImagenUrl" />
+                <span asp-validation-for="ImagenUrl" class="text-danger"></span>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Fecha</label>
+                <input class="form-control-plaintext" readonly value="@ViewData["FechaPublic"]" />
+            </div>
+
+            <div class="row">
+                <div class="offset-sm-4 col-sm-4 d-grid">
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </div>
+                <div class="offset-sm-4 col-sm-4 d-grid">
+                    <a class="btn btn-outline-primary" asp-controller="Products" asp-action="Index" role="button">Cancelar</a>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+</div>

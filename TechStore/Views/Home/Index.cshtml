@@ -1,8 +1,51 @@
-﻿@{
+﻿@model List<Productos>
+@{
     ViewData["Title"] = "Home Page";
+    ViewData["HomePage"] = "true";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div Style="background-color: #0858C2;">
+    <div class="conteiner text-white py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-md-6">
+                <h1 class="mb-5 display-2"><strong>Mejor tienda electrónica</strong></h1>
+                <p>
+                    Bienvenido a TechStore, tu mejor opción para comprar productos electrónicos de alta calidad de tus marcas favoritas a un precio más accesible.
+                </p>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="/img_device/hero.png" class="img-fluid" alt="hero"/>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="bg-light">
+    <div class="container py-4">
+        <h2 class="py-4 text-center">Productos más recientes</h2>
+    </div>
+
+    <div class="row mb-5 g-3">
+        @foreach(var producto in Model)
+        {
+          <div class="col-lg-3 col-md-6">
+              <div class="raunded border shadow p-3 text-center h-100">
+                  <img src="/img_device/@producto.ImagenUrl" alt="@producto.Nombre" class="img-fluid mb-3" style="max-height: 180px; object-fit: contain;" />
+                    <hr />
+                    <h5 class="card-title>">@producto.Nombre</h5>
+                    <p>
+                        Marca: @producto.Marca, Categoria: @producto.Categoria <br />
+                    </p>
+                    <h4 class="mb-3">$RD @producto.Precio</h4>
+                    <a asp-controller="Tienda" asp-action="Details" asp-route-id="@producto.Id" class="btn btn-primary">Ver Detalles</a>
+                    <button type="button" class="btn btn-warning btn-sm mb-2">
+                        Agregar al Carrito <i class="bi bi-cart4"></i>
+
+                    </button>
+              </div>
+          </div>
+        }
+
+    </div>
 </div>

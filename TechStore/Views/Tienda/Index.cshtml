@@ -1,0 +1,80 @@
+﻿@model StoreSearchModel
+@{
+}
+
+<h2 class="pb-4 text-center">Productos</h2>
+
+<form class="row g-2 mb-3 align-items-center">
+    <div class="col-lg-2 col-md-3 col-sm-6">
+        <select class="form-select" name="Marca" asp-for="Marca" onchange="this.form.submit()">
+            <option value="">Todas las Marcas</option>
+            <option value="Iphone">Iphone</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Lenovo">Lenovo</option>
+            <option value="Dell">Dell</option>
+            <option value="HP">HP</option>
+        </select>
+    </div>
+    <div class="col-lg-2 col-md-3 col-sm-6">
+        <select class="form-select" name="Categoria" asp-for="Categoria" onchange="this.form.submit()">
+            <option value="">Todas las Categorías</option>
+            <option value="Smartphone">Smartphones</option>
+            <option value="Computadoras">Computadoras</option>
+            <option value="Tablets">Tablets</option>
+            <option value="Smartwatch">Smartwatch</option>
+            <option value="Camaras">Cámaras</option>
+            <option value="Otros">Otros</option>
+        </select>
+    </div>
+    <div class="col-lg-2 col-md-3 col-sm-6">
+        <select class="form-select" name="Clasificar" asp-for="Clasificar" onchange="this.form.submit()">
+            <option value="Newest">Más reciente</option>
+            <option value="price_asc">Precio: bajo a alto</option>
+            <option value="price_desc">Precio: alto a bajo</option>
+        </select>
+    </div>
+    <div class="col-lg-4 col-md-6 col-sm-8 d-flex">
+        <input class="form-control me-2" type="search" name="buscar" asp-for="Busqueda" placeholder="Buscar producto" />
+        <button class="btn btn-outline-success" type="submit">Buscar</button>
+    </div>
+</form>
+
+
+
+
+
+<div class="row mb-5 g-3">
+    @foreach (var producto in ViewBag.Productos)
+    {
+        <div class="col-lg-3 col-md-6">
+            <div class="raunded border shadow p-3 text-center h-100">
+                <img src="/img_device/@producto.ImagenUrl" alt="@producto.Nombre" class="img-fluid mb-3" style="max-height: 180px; object-fit: contain;" />
+                <hr />
+                <h5 class="card-title>">@producto.Nombre</h5>
+                <p>
+                    Marca: @producto.Marca, Categoria: @producto.Categoria <br />
+                </p>
+                <h4 class="mb-3">$RD @producto.Precio</h4>
+                <a asp-controller="Tienda" asp-action="Details" asp-route-id="@producto.Id" class="btn btn-primary">Ver Detalles</a>
+                <button type="button" class="btn btn-warning btn-sm mb-2">
+                    Agregar al Carrito <i class="bi bi-cart4"></i>
+
+                </button>
+            </div>
+        </div>
+    }
+
+</div>
+
+<nav>
+    <ul class="pagination">
+        @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+        {
+            <li class="page-item @(i == ViewBag.PageFuncion ? "active" : "")">
+                <a class="page-link" asp-route-PageFuncion="@i" asp-route-buscar="@Model.Busqueda"
+                   asp-route-marca="@Model.Marca" asp-route-categoria="@Model.Categoria"
+                   asp-route-clasificar="@Model.Clasificar">@i</a>
+            </li>
+        }
+    </ul>
+</nav>

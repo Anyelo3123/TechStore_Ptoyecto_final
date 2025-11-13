@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TechStore.Context;
+using TechStore.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,16 @@ builder.Services.AddDbContext<AplicacionDBContext>(option =>
     var conection = builder.Configuration.GetConnectionString("DefaultConnection");
     option.UseSqlServer(conection);
 });
+
+builder.Services.AddIdentity<AplicationUser, IdentityRole>(
+    options=>
+    { 
+        options.Password.RequiredLength=8;
+        options.Password.RequireNonAlphanumeric=false;
+        options.Password.RequireUppercase = false;
+        options.Password.RequireLowercase = false;
+
+    }).AddEntityFrameworkStores<AplicacionDBContext>();
 
 var app = builder.Build();
 
@@ -30,8 +42,20 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Home}/{action=Bienvenida}/{id?}")
     .WithStaticAssets();
+
+
+using (var scope = app.Services.CreateScope())
+{
+    var userManager = scope.ServiceProvider.GetService(typeof(UserManager<AplicationUser>))
+        as UserManager<AplicationUser>;
+    var roleManager = scope.ServiceProvider.GetService(typeof(RoleManager<IdentityRole>))
+        as RoleManager<IdentityRole>;
+    await TechStore.Data.DatabaseInitializer.SeedDataAsync(userManager, roleManager);
+
+
+}
 
 
 app.Run();
