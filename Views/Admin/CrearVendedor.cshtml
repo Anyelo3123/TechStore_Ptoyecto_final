@@ -1,0 +1,48 @@
+﻿@model RegistroDto
+
+<div class="container mt-4">
+    <h2 class="text-center fw-bold text-primary">Crear Vendedor</h2>
+
+    <form method="post">
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="mb-3">
+            <label>Nombre</label>
+            <input asp-for="Nombre" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Apellido</label>
+            <input asp-for="Apellido" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Correo</label>
+            <input asp-for="Correo" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Teléfono</label>
+            <input asp-for="NumeroTel" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Dirección</label>
+            <input asp-for="Direccion" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Contraseña</label>
+            <input asp-for="Contraseña" type="password" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Confirmar Contraseña</label>
+            <input asp-for="ConfirmContraseña" type="password" class="form-control" />
+        </div>
+
+        <button class="btn btn-primary w-100">Crear Vendedor</button>
+
+    </form>
+</div>

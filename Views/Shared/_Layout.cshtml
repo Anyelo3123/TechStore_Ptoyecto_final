@@ -1,0 +1,180 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<AplicationUser> signInManager
+@inject UserManager<AplicationUser> userManager
+
+@{
+    AplicationUser? user = signInManager.IsSignedIn(User)
+        ? await userManager.GetUserAsync(User)
+        : null;
+
+    var safeUser = user ?? new AplicationUser();   
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] TechStore</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="icon" href="~/img_device/descarga.png" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container">
+
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    <img src="/img_device/descarga.png" width="45" class="me-2" />
+                    TechStore
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu">
+
+                    <ul class="navbar-nav me-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Bienvenida">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Tienda" asp-action="Index">Productos</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+
+                        @if (User.IsInRole("Usuario"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Carrito" asp-action="VerCarrito">🛒 Carrito</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav">
+
+                        @if (signInManager.IsSignedIn(User))
+                        {
+                            @* ADMIN *@
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle fw-bold text-dark" data-bs-toggle="dropdown">
+                                        @safeUser.Nombre @safeUser.Apellido (Admin)
+                                    </a>
+
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><a class="dropdown-item" asp-controller="Products" asp-action="Index">Gestionar Productos</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="ListaVendedores">Gestionar Vendedores</a></li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="Inventario" asp-action="Index">
+                                                Inventario
+                                            </a>
+                                        </li>
+                                        <li><a class="dropdown-item" asp-controller="Cuenta" asp-action="Perfil">Mi Perfil</a></li>
+                                        
+
+                                        <li><hr /></li>
+                                        <li><a class="dropdown-item text-danger" asp-controller="Cuenta" asp-action="CerrarSesion">Cerrar Sesión</a></li>
+                                    </ul>
+                                </li>
+
+                            
+
+
+                            }
+
+                            @* VENDEDOR *@
+                            else if (User.IsInRole("Vendedor"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle fw-bold text-dark" data-bs-toggle="dropdown">
+                                        @safeUser.Nombre @safeUser.Apellido (Vendedor)
+                                    </a>
+
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><a class="dropdown-item" asp-controller="Products" asp-action="Index">Mis Productos</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Cuenta" asp-action="Perfil">Mi Perfil</a></li>
+                                        <li><hr /></li>
+                                        <li><a class="dropdown-item text-danger" asp-controller="Cuenta" asp-action="CerrarSesion">Cerrar Sesión</a></li>
+                                    </ul>
+                                </li>
+                            }
+
+                            @* USUARIO NORMAL *@
+                            else if (User.IsInRole("Usuario"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle fw-bold text-dark" data-bs-toggle="dropdown">
+                                        @safeUser.Nombre @safeUser.Apellido
+                                    </a>
+
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><a class="dropdown-item" asp-controller="Carrito" asp-action="Historial">Mis Compras</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Cuenta" asp-action="Perfil">Mi Perfil</a></li>
+                                        <li><hr /></li>
+                                        <li><a class="dropdown-item text-danger" asp-controller="Cuenta" asp-action="CerrarSesion">Cerrar Sesión</a></li>
+                                    </ul>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-outline-primary me-2" asp-controller="Cuenta" asp-action="Registro">Registrarse</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="btn btn-primary" asp-controller="Cuenta" asp-action="Login">Ingresar</a>
+                            </li>
+                        }
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+
+
+
+
+    @if (ViewData["HomePage"] == null)
+    {
+        <div class="container mt-4">
+            @RenderBody()
+        </div>
+    }
+    else
+    {
+        @RenderBody()
+    }
+
+    <footer class="border-top text-center mt-5 py-3">
+        <img src="/img_device/descarga.png" width="40" class="me-2" />
+        © 2025 - TechStore
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+
+
+
+
+
+</body>
+</html>

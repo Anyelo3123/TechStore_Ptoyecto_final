@@ -1,0 +1,170 @@
+﻿@model StoreSearchModel
+
+<h2 class="pb-4 text-center fw-bold">Productos</h2>
+
+<!-- FILTROS -->
+<form class="row g-3 mb-4 align-items-center">
+
+    <div class="col-lg-2 col-md-3 col-sm-6">
+        <select class="form-select shadow-sm" name="Marca" asp-for="Marca" onchange="this.form.submit()">
+            <option value="">Todas las Marcas</option>
+            <option value="Iphone">Iphone</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Lenovo">Lenovo</option>
+            <option value="Dell">Dell</option>
+            <option value="HP">HP</option>
+        </select>
+    </div>
+
+    <div class="col-lg-2 col-md-3 col-sm-6">
+        <select class="form-select shadow-sm" name="Categoria" asp-for="Categoria" onchange="this.form.submit()">
+            <option value="">Todas las Categorías</option>
+            <option value="Smartphone">Smartphones</option>
+            <option value="Computadoras">Computadoras</option>
+            <option value="Tablets">Tablets</option>
+            <option value="Smartwatch">Smartwatch</option>
+            <option value="Camaras">Cámaras</option>
+            <option value="Otros">Otros</option>
+        </select>
+    </div>
+
+    <div class="col-lg-2 col-md-3 col-sm-6">
+        <select class="form-select shadow-sm" name="Clasificar" asp-for="Clasificar" onchange="this.form.submit()">
+            <option value="Newest">Más reciente</option>
+            <option value="price_asc">Precio: bajo a alto</option>
+            <option value="price_desc">Precio: alto a bajo</option>
+        </select>
+    </div>
+
+    <div class="col-lg-4 col-md-6 col-sm-8 d-flex">
+        <input class="form-control shadow-sm me-2" type="search" name="buscar" asp-for="Busqueda" placeholder="Buscar producto" />
+        <button class="btn btn-outline-primary shadow-sm" type="submit">Buscar</button>
+    </div>
+
+</form>
+
+<!-- LISTADO DE PRODUCTOS -->
+<div class="row mb-5 g-4">
+
+    @foreach (var producto in ViewBag.Productos)
+    {
+        var item = (Productos)producto!;
+
+        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+            <div class="card product-card h-100 shadow-sm border-0">
+
+                <div class="image-box">
+                    <img src="/img_device/@item.ImagenUrl"
+                         alt="@item.Nombre"
+                         class="product-img" />
+                </div>
+
+                <div class="card-body text-center">
+
+                    <h5 class="fw-bold">@item.Nombre</h5>
+
+                    <p class="text-muted small mb-2">
+                        Marca: @item.Marca <br />
+                        Categoría: @item.Categoria
+                    </p>
+
+                    <h4 class="mb-3 fw-bold text-primary">$RD @item.Precio</h4>
+
+                    <a asp-controller="Tienda"
+                       asp-action="Details"
+                       asp-route-id="@item.Id"
+                       class="btn btn-primary mb-2 w-100 shadow-sm">
+                        Ver Detalles
+                    </a>
+
+                    @if (!(User?.Identity?.IsAuthenticated ?? false) || User?.IsInRole("Usuario") == true)
+                    {
+                        <a asp-controller="Carrito"
+                           asp-action="Agregar"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm w-100 shadow-sm">
+                            Agregar al Carrito <i class="bi bi-cart4"></i>
+                        </a>
+                    }
+
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
+<nav>
+    <ul class="pagination justify-content-center">
+        @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+        {
+            <li class="page-item @(i == ViewBag.PageFuncion ? "active" : "")">
+                <a class="page-link shadow-sm"
+                   asp-route-PageFuncion="@i"
+                   asp-route-buscar="@Model.Busqueda"
+                   asp-route-marca="@Model.Marca"
+                   asp-route-categoria="@Model.Categoria"
+                   asp-route-clasificar="@Model.Clasificar">
+                    @i
+                </a>
+            </li>
+        }
+    </ul>
+</nav>
+
+
+
+@if (TempData["toast"] != null)
+{
+    <div id="toast" class="position-fixed top-0 end-0 p-3" style="z-index: 20000;">
+        <div class="toast show border-0 shadow-lg"
+             style="background:#0d6efd; color:white; border-radius:10px;">
+            <div class="d-flex">
+                <div class="toast-body fw-bold">
+                    @TempData["toast"]
+                </div>
+                <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    setTimeout(() => {
+        let t = document.getElementById("toast");
+        if (t) {
+            t.style.transition = "opacity .6s";
+            t.style.opacity = 0;
+            setTimeout(() => t.remove(), 600);
+        }
+    }, 2500); 
+</script>
+
+
+<style>
+    .product-card {
+        transition: all 0.3s ease-in-out;
+        border-radius: 12px;
+    }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+    .image-box {
+        height: 190px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #eee;
+    }
+
+    .product-img {
+        max-height: 170px;
+        width: auto;
+        object-fit: contain;
+    }
+</style>

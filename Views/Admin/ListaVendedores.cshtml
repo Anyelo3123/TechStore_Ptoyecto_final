@@ -1,0 +1,56 @@
+﻿@model IEnumerable<AplicationUser>
+
+<h2 class="fw-bold text-primary text-center mt-4">Lista de Vendedores</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success text-center">@TempData["Success"]</div>
+}
+
+<!-- BOTÓN CREAR VENDEDOR -->
+<div class="d-flex justify-content-end mb-3">
+    <a asp-controller="Admin" asp-action="CrearVendedor" class="btn btn-primary">
+        Crear Vendedor
+    </a>
+</div>
+
+<table class="table table-bordered table-striped mt-3 shadow">
+    <thead class="table-primary">
+        <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>Fecha Ingreso</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.Nombre @v.Apellido</td>
+                <td>@v.Email</td>
+                <td>@v.PhoneNumber</td>
+                <td>@v.FechaIngreso.ToShortDateString()</td>
+
+                <td>
+                    <a asp-controller="Admin"
+                       asp-action="HacerAdmin"
+                       asp-route-id="@v.Id"
+                       class="btn btn-success btn-sm">
+                        Convertir en Admin
+                    </a>
+
+                    <a asp-controller="Admin"
+                       asp-action="Eliminar"
+                       asp-route-id="@v.Id"
+                       class="btn btn-danger btn-sm ms-2"
+                       onclick="return confirm('¿Eliminar vendedor?');">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

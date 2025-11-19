@@ -1,0 +1,43 @@
+﻿@model ProductosDto
+<h2 class="fw-bold mb-4">Editar Producto</h2>
+
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label class="fw-bold">Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Marca</label>
+        <input asp-for="Marca" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Categoría</label>
+        <input asp-for="Categoria" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Precio</label>
+        <input asp-for="Precio" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Descripción</label>
+        <textarea asp-for="Descripcion" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Imagen Actual</label><br>
+        <img src="/img_device/@ViewData["ImagenUrl"]" width="180" class="mb-3" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Cambiar Imagen</label>
+        <input asp-for="ImagenUrl" type="file" class="form-control" />
+    </div>
+
+    <button class="btn btn-warning">Guardar Cambios</button>
+</form>

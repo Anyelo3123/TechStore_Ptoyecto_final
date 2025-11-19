@@ -1,0 +1,18 @@
+﻿@{
+    var item = ViewBag.Inventario;
+}
+
+<h2>Registrar Entrada a Inventario</h2>
+
+<form method="post">
+    <p><strong>Producto:</strong> @item.Nombre</p>
+    <p><strong>Stock actual:</strong> @item.Stock</p>
+
+    <label>Cantidad a agregar</label>
+    <input type="number" name="cantidad" class="form-control" required />
+
+    <label>Nota</label>
+    <input type="text" name="nota" class="form-control" />
+
+    <button class="btn btn-success mt-3">Registrar Entrada</button>
+</form>

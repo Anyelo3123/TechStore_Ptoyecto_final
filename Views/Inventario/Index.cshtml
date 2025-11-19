@@ -1,0 +1,61 @@
+﻿@model List<InventarioProducto>
+
+<h2 class="fw-bold mb-4">Inventario</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="mb-3">
+    <a class="btn btn-primary" asp-action="Crear">Agregar Producto al Inventario</a>
+</div>
+
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><img src="/img_device/@item.ImagenUrl" width="70" class="rounded" /></td>
+                <td>@item.Nombre</td>
+                <td>@item.Marca</td>
+                <td>@item.Categoria</td>
+                <td>RD$ @item.PrecioVenta</td>
+                <td>@item.Stock</td>
+
+                <td style="white-space:nowrap">
+
+                    <a asp-action="Editar"
+                       asp-route-id="@item.Id"
+                       class="btn btn-warning btn-sm me-1">
+                        Editar
+                    </a>
+
+                    <a asp-action="Eliminar"
+                       asp-route-id="@item.Id"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Seguro que deseas eliminar este producto del inventario?');">
+                        Eliminar
+                    </a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

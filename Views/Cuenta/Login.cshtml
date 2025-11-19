@@ -1,0 +1,56 @@
+﻿@model LoginDto
+@{
+}
+
+<div class="row">
+   <div class="col-lg-6 mx-auto rounded border p-4">
+        <h2 class="text-center mb-4">Iniciar Sesión</h2>
+        <hr />
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                <strong>@ViewBag.ErrorMessage</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        
+            <form asp-action="Login" method="post">
+
+                <div class="mb-3">
+                <label class="col-sm-4 form-label">Correo Electronico</label>
+                <input asp-for="CorreoElectronico" class="form-control" />
+                <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                <label class="col-sm-4 form-label">Contraseña</label>
+                <input asp-for="Contraseña" class="form-control" type="password" />
+                <span asp-validation-for="Contraseña" class="text-danger"></span>
+                </div>
+
+                <div class="form-check mt-5">
+                <input class="form-check-input" type="checkbox" asp-for="Recordarme" />
+                <label class="form-check-label">Recordarme</label>
+                </div>
+
+                <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                </div>
+                
+                <div class="col d-grid">
+                <a asp-action="Registro" class="btn btn-secondary mt-3">¿No tienes una cuenta? Regístrate</a>
+                </div>
+
+                <div class="col d-grid">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-danger mt-3">Cancelar</a>
+                </div>
+
+                <div>
+                    <a class="btn btn-link" asp-controller="Cuenta" asp-action="RecuperarContraseña">¿Olvidó su contraseña?</a>
+                </div>
+            </form>
+                
+   </div>
+            
+</div>

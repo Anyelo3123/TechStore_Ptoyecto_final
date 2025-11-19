@@ -1,0 +1,25 @@
+﻿@model int
+
+<div class="container mt-5">
+    <div class="text-center">
+
+        <div class="alert alert-success p-4 shadow-lg" style="font-size: 18px;">
+            <h2 class="mb-3">¡Compra realizada con éxito! 🎉</h2>
+
+            <p class="mb-4">
+                Gracias por su compra. Su comprobante está disponible.
+            </p>
+
+            <a asp-controller="Carrito" asp-action="Factura" asp-route-id="@Model"
+               class="btn btn-primary btn-lg me-2">
+                Ver Comprobante
+            </a>
+
+            <a asp-controller="Tienda" asp-action="Index"
+               class="btn btn-secondary btn-lg">
+                Seguir Comprando
+            </a>
+        </div>
+
+    </div>
+</div>

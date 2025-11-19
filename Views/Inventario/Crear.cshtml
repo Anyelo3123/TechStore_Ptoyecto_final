@@ -1,0 +1,39 @@
+﻿@model InventarioProducto
+
+<h2 class="fw-bold mb-4">Agregar Producto al Inventario</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label class="fw-bold">Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Marca</label>
+        <input asp-for="Marca" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Categoría</label>
+        <input asp-for="Categoria" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Precio Venta</label>
+        <input asp-for="PrecioVenta" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Stock</label>
+        <input asp-for="Stock" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Imagen</label>
+        <input type="file" name="ImagenFile" class="form-control" />
+    </div>
+
+    <button class="btn btn-success w-100">Guardar Producto</button>
+
+</form>

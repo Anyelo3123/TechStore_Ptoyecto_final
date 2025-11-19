@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Registrar";
+}
+
+<div class="container min-vh-100 d-flex justify-content-center" style="align-items: flex-start; padding-top: 50px;">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 450px;">
+        <h3 class="card-title text-center mb-4">Crear Cuenta</h3>
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+        }
+
+        <form asp-controller="Products" asp-action="Registrar" method="post">
+            <div class="mb-3">
+                <label for="Username" class="form-label">Nombre de Usuario</label>
+                <input type="text" class="form-control" id="Username" name="Username" placeholder="Ingresa tu usuario" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="Email" class="form-label">Correo Electrónico</label>
+                <input type="email" class="form-control" id="Email" name="Email" placeholder="correo@ejemplo.com" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="Password" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="Password" name="Password" placeholder="********" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="ConfirmPassword" class="form-label">Confirmar Contraseña</label>
+                <input type="password" class="form-control" id="ConfirmPassword" name="ConfirmPassword" placeholder="********" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Registrarse</button>
+
+            <div class="text-center mt-3">
+                <span>¿Ya tienes cuenta? <a asp-controller="Products" asp-action="IniciarSesion">Inicia Sesión aquí</a></span>
+            </div>
+        </form>
+    </div>
+</div>
+

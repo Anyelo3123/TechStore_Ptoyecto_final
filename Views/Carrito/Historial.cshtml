@@ -1,0 +1,67 @@
+﻿@model List<Factura>
+
+<h2 class="mb-4 fw-bold">Historial de Compras</h2>
+
+@if (TempData["HistorialLimpiado"] != null)
+{
+    <div class="alert alert-success text-center">
+        @TempData["HistorialLimpiado"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">No se han registrado compras aún.</div>
+}
+else
+{
+    <div class="d-flex justify-content-end mb-3">
+        <form asp-controller="Carrito" asp-action="LimpiarHistorial" method="post">
+            <button class="btn btn-danger btn-sm"
+                    onclick="return confirm('¿Seguro que deseas limpiar tu historial completo?')">
+                Limpiar Historial
+            </button>
+        </form>
+    </div>
+
+    <table class="table table-bordered shadow-sm">
+        <thead class="table-primary">
+            <tr>
+                <th>N° Factura</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><strong>FAC-@item.Id.ToString("D5")</strong></td>
+                    <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+                    <td>RD$ @item.Total</td>
+                    <td>
+                        <a asp-controller="Carrito"
+                           asp-action="Factura"
+                           asp-route-id="@item.Id"
+                           class="btn btn-primary btn-sm">
+                            Ver comprobante
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- TOTAL GENERAL -->
+    <div class="text-end mt-4 pt-2" style="border-top: 1px solid #ddd;">
+        <span style="font-size: 18px; font-weight: 600; color: #0d6efd;">
+            Total acumulado:
+        </span>
+        <span style="font-size: 18px; font-weight: 700; color: black;">
+            RD$ @ViewBag.TotalComprado
+        </span>
+    </div>
+
+}

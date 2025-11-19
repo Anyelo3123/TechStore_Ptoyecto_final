@@ -1,0 +1,72 @@
+﻿@model List<Productos>
+
+@{
+    ViewData["Title"] = "Home Page";
+    ViewData["HomePage"] = "true";
+}
+
+<div style="background-color: #0858C2;">
+    <div class="container text-white py-5 ps-4">
+        <div class="row align-items-center g-5">
+            <div class="col-md-6">
+                <h1 class="mb-5 display-2">
+                    <strong>Mejor tienda electrónica</strong>
+                </h1>
+                <p>
+                    Bienvenido a TechStore, tu mejor opción para comprar productos electrónicos.
+                </p>
+            </div>
+
+            <div class="col-md-6 text-center">
+                <img src="/img_device/hero.png" class="img-fluid" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-light">
+    <div class="container py-4">
+        <h2 class="py-4 text-center">Productos más recientes</h2>
+    </div>
+
+    <div class="row mb-5 g-3 container">
+        @foreach (var producto in Model)
+        {
+            <div class="col-lg-3 col-md-6">
+                <div class="rounded border shadow p-3 text-center h-100">
+
+                    <img src="/img_device/@producto!.ImagenUrl"
+                         class="img-fluid mb-3"
+                         style="max-height: 180px; object-fit: contain;" />
+
+                    <hr />
+
+                    <h5>@producto!.Nombre</h5>
+
+                    <p>
+                        Marca: @producto!.Marca<br />
+                        Categoría: @producto!.Categoria
+                    </p>
+
+                    <h4 class="mb-3">$RD @producto!.Precio</h4>
+
+                    <a asp-controller="Tienda"
+                       asp-action="Details"
+                       asp-route-id="@producto!.Id"
+                       class="btn btn-primary mb-2">
+                        Ver Detalles
+                    </a>
+
+                    @if (User?.Identity != null && (!User.Identity.IsAuthenticated || User.IsInRole("Usuario")))
+                    {
+                        <a asp-controller="Carrito" asp-action="Agregar" asp-route-id="@producto.Id"
+                           class="btn btn-warning btn-sm mb-2">
+                            Agregar al Carrito <i class="bi bi-cart4"></i>
+                        </a>
+                    }
+
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,69 @@
+﻿@model Factura
+@{
+    var user = Model.Usuario!;
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border rounded-3">
+
+     
+        <div class="card-header text-white text-center"
+             style="background: linear-gradient(90deg, #0d6efd, #0a58ca);
+                    padding: 25px 0;
+                    border-top-left-radius: 8px;
+                    border-top-right-radius: 8px;">
+
+            <h2 class="fw-bold mb-1">
+                Comprobante de Compra
+            </h2>
+
+            <small class="fw-light">
+                Fecha: @Model.Fecha.ToString("dd/MM/yyyy")
+            </small>
+        </div>
+
+        <div class="card-body">
+
+            <h5 class="mb-3">Datos del Cliente</h5>
+            <p>
+                <strong>Nombre:</strong> @user.Nombre @user.Apellido <br />
+                <strong>Correo:</strong> @user.Email
+            </p>
+
+            <hr />
+
+            <h5 class="mb-3">Detalles de la Compra</h5>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Detalles)
+                    {
+                        <tr>
+                            <td>@item.Producto?.Nombre</td>
+                            <td>@item.Cantidad</td>
+                            <td>RD$ @item.PrecioUnitario</td>
+                            <td>RD$ @item.Subtotal</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <h4 class="text-end">
+                Total: <strong>RD$ @Model.Total</strong>
+            </h4>
+
+            <div class="text-center mt-4">
+                <a class="btn btn-secondary" asp-controller="Carrito" asp-action="VerCarrito">Volver al Carrito</a>
+                <a class="btn btn-primary" onclick="window.print()">Imprimir Factura</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+﻿@model InventarioProducto
+
+<h2 class="mb-4 fw-bold">Editar Producto del Inventario</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label class="fw-bold">Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Marca</label>
+        <input asp-for="Marca" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Categoría</label>
+        <input asp-for="Categoria" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Precio Venta</label>
+        <input asp-for="PrecioVenta" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Stock</label>
+        <input asp-for="Stock" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Imagen Actual</label><br />
+        <img src="/img_device/@Model.ImagenUrl" width="150" class="rounded shadow-sm mb-3" />
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">Nueva Imagen</label>
+        <input type="file" name="ImagenFile" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary w-100">Guardar Cambios</button>
+
+</form>

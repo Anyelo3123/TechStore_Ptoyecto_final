@@ -1,0 +1,162 @@
+﻿@model List<Productos>
+
+@{
+    int pageindex = (int)ViewData["PaginaIndex"]!;
+    int Totalpage = (int)ViewData["TotalPages"]!;
+    string search = (string)ViewData["Buscar"]!;
+    string columna = (string)ViewData["Columna"]!;
+    string orderby = (string)ViewData["OrderBy"]!;
+
+    string getArrow(string colum)
+    {
+        if (columna == colum)
+        {
+            return orderby == "asc" ? "▲" : "▼";
+        }
+        return "";
+    }
+}
+
+<h2 class="text-center mb-4 fw-bold">Lista de Productos Electrónicos</h2>
+
+<div class="row mb-4">
+    <div class="col d-flex align-items-center">
+        <a class="btn btn-primary shadow-sm" asp-controller="Products" asp-action="Create">
+            Agregar Producto
+        </a>
+    </div>
+
+    <div class="col">
+        <form class="d-flex" role="search">
+            <input class="form-control shadow-sm me-2"
+                   type="search" name="buscar"
+                   value="@search" placeholder="Buscar por marca o nombre" />
+            <button class="btn btn-outline-success shadow-sm" type="submit">Buscar</button>
+        </form>
+    </div>
+</div>
+
+<!-- Script ordenar -->
+<script>
+    let columnaActual = "@columna";
+    let orderActual = "@orderby";
+
+    function OrdenarTabla(colum) {
+        let order = "asc";
+
+        if (columnaActual === colum) {
+            order = orderActual === "asc" ? "desc" : "asc";
+        }
+
+        window.location.href = "?buscar=@search&columna=" + colum + "&orderBy=" + order;
+    }
+</script>
+
+<table class="table table-hover align-middle shadow-sm">
+    <thead class="table-light">
+        <tr>
+            <th style="cursor:pointer" onclick="OrdenarTabla('Id')">
+                ID @getArrow("Id")
+            </th>
+
+            <th style="cursor:pointer" onclick="OrdenarTabla('Nombre')">
+                Nombre @getArrow("Nombre")
+            </th>
+
+            <th style="cursor:pointer" onclick="OrdenarTabla('Marca')">
+                Marca @getArrow("Marca")
+            </th>
+
+            <th style="cursor:pointer" onclick="OrdenarTabla('Categoria')">
+                Categoría @getArrow("Categoria")
+            </th>
+
+            <th style="cursor:pointer" onclick="OrdenarTabla('Precio')">
+                Precio @getArrow("Precio")
+            </th>
+
+            <th>Imagen</th>
+
+            <th style="cursor:pointer" onclick="OrdenarTabla('FechaPublic')">
+                Fecha @getArrow("FechaPublic")
+            </th>
+
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var producto in Model)
+        {
+            <tr>
+                <td>@producto.Id</td>
+                <td>@producto.Nombre</td>
+                <td>@producto.Marca</td>
+                <td>@producto.Categoria</td>
+                <td>RD$ @producto.Precio</td>
+
+                <td>
+                    <img src="/img_device/@producto.ImagenUrl"
+                         width="80" height="80"
+                         style="object-fit:cover;border-radius:6px;border:1px solid #ddd;" />
+                </td>
+
+                <td>@producto.FechaPublic.ToString("dd/MM/yyyy")</td>
+
+                <td style="white-space:nowrap;">
+                    <a class="btn btn-primary btn-sm me-1 shadow-sm"
+                       asp-controller="Products" asp-action="Editar"
+                       asp-route-id="@producto.Id">
+                        Editar
+                    </a>
+
+                    <a class="btn btn-danger btn-sm shadow-sm"
+                       asp-controller="Products" asp-action="Borrar"
+                       asp-route-id="@producto.Id"
+                       onclick="return confirm('¿Seguro que deseas eliminar este producto?')">
+                        Borrar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+
+        @for (int i = 1; i <= Totalpage; i++)
+        {
+            <li class="page-item @(i == pageindex ? "active" : "")">
+                <a class="page-link shadow-sm"
+                   asp-controller="Products"
+                   asp-action="Index"
+                   asp-route-pageIndex="@i"
+                   asp-route-buscar="@search"
+                   asp-route-columna="@columna"
+                   asp-route-OrderBy="@orderby">
+                    @i
+                </a>
+            </li>
+        }
+    </ul>
+</nav>
+
+
+<style>
+    table img {
+        transition: transform .2s ease-in-out;
+    }
+
+        table img:hover {
+            transform: scale(1.08);
+        }
+
+    th {
+        font-weight: 600;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f4ff !important;
+    }
+</style>

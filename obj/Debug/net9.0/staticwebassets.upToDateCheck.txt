@@ -1,0 +1,265 @@
+wwwroot\css\site.css
+wwwroot\favicon.ico
+wwwroot\img_device\11Normal.jpg
+wwwroot\img_device\11pro.jpg
+wwwroot\img_device\11promax.jpg
+wwwroot\img_device\12normal.jpg
+wwwroot\img_device\12pro.jpg
+wwwroot\img_device\12promax.jpg
+wwwroot\img_device\13normal.jpg
+wwwroot\img_device\13pro.jpg
+wwwroot\img_device\13promax.jpg
+wwwroot\img_device\14normal.jpg
+wwwroot\img_device\14pro.jpg
+wwwroot\img_device\14promax.jpg
+wwwroot\img_device\15 pro max.jpg
+wwwroot\img_device\15 pro.jpg
+wwwroot\img_device\15normal.jpg
+wwwroot\img_device\16normal.jpg
+wwwroot\img_device\16pro max.jpg
+wwwroot\img_device\16pro.jpg
+wwwroot\img_device\2025093014504800.jpg
+wwwroot\img_device\2025093014540079.jpg
+wwwroot\img_device\2025100300052287.jpg
+wwwroot\img_device\2025101316353193.jpg
+wwwroot\img_device\2025101317121248.jpg
+wwwroot\img_device\2025101317233770.jpg
+wwwroot\img_device\2025101317322137.jpg
+wwwroot\img_device\2025101918214193.jpg
+wwwroot\img_device\2025101918234877.jpg
+wwwroot\img_device\2025101918252835.jpg
+wwwroot\img_device\2025101918291902.jpg
+wwwroot\img_device\2025101918335078.jpg
+wwwroot\img_device\2025101918380241.jpg
+wwwroot\img_device\2025102514480269.jpg
+wwwroot\img_device\2025102514523320.jpg
+wwwroot\img_device\2025102515003537.jpg
+wwwroot\img_device\2025102515081801.jpg
+wwwroot\img_device\2025102515101301.jpg
+wwwroot\img_device\2025102515125624.jpg
+wwwroot\img_device\2025102515184097.jpg
+wwwroot\img_device\2025102515271057.jpg
+wwwroot\img_device\2025102515364696.jpg
+wwwroot\img_device\2025102515380853.jpg
+wwwroot\img_device\2025102515394154.jpg
+wwwroot\img_device\2025102515534639.jpg
+wwwroot\img_device\2025102817533489.jpg
+wwwroot\img_device\2025102817543557.jpg
+wwwroot\img_device\2025102817564921.jpg
+wwwroot\img_device\2025102817575431.jpg
+wwwroot\img_device\2025103016234751.jpg
+wwwroot\img_device\2025103016260706.jpg
+wwwroot\img_device\2025103016281103.jpg
+wwwroot\img_device\2025103016293132.jpeg
+wwwroot\img_device\2025110418555662.jpg
+wwwroot\img_device\2025110418575210.jpg
+wwwroot\img_device\2025110419005264.jpg
+wwwroot\img_device\2025110419091687.jpg
+wwwroot\img_device\2025110510141428.jpg
+wwwroot\img_device\2025110510205266.jpg
+wwwroot\img_device\2025110617224029.jpg
+wwwroot\img_device\2025110617234206.jpg
+wwwroot\img_device\2025110617251640.jpg
+wwwroot\img_device\2025110617281031.jpg
+wwwroot\img_device\2025111522550246.PNG
+wwwroot\img_device\2025111607011289.PNG
+wwwroot\img_device\descarga.png
+wwwroot\img_device\hero.png
+wwwroot\img_device\Intro_Specs_Z_Flip7.webp
+wwwroot\img_device\IphoneXr.jpg
+wwwroot\img_device\IphoneXs.jpg
+wwwroot\img_device\Latitude2.jpg
+wwwroot\img_device\Latitude3.jpg
+wwwroot\img_device\Legion5(1).jpg
+wwwroot\img_device\Legion5(2).jpg
+wwwroot\img_device\logo.jpg
+wwwroot\img_device\Optiplex7040(1).jpg
+wwwroot\img_device\Optiplex7040(2).jpg
+wwwroot\img_device\Optiplex7040(3).jpg
+wwwroot\img_device\Pavilion(1).jpg
+wwwroot\img_device\Pavilion(2).jpg
+wwwroot\img_device\Pavilion(3).jpg
+wwwroot\img_device\S10plus.jpg
+wwwroot\img_device\S10plus2.jpg
+wwwroot\img_device\S10plus3.jpg
+wwwroot\img_device\S20Fe.jpg
+wwwroot\img_device\S20plus.jpg
+wwwroot\img_device\S20Ultra.jpg
+wwwroot\img_device\S21fe.jpg
+wwwroot\img_device\S21plus.jpg
+wwwroot\img_device\S21ultra.jpg
+wwwroot\img_device\S22fe.jpg
+wwwroot\img_device\S22plus1.jpg
+wwwroot\img_device\S22Plus2.jpg
+wwwroot\img_device\S22plus3.jpg
+wwwroot\img_device\S22ultra1.jpg
+wwwroot\img_device\S22ultra2.jpg
+wwwroot\img_device\S22ultra3.jpg
+wwwroot\img_device\S23fe.jpg
+wwwroot\img_device\S23plus.jpg
+wwwroot\img_device\S23ultra1.jpg
+wwwroot\img_device\S23ultra2.jpg
+wwwroot\img_device\S23ultra3.jpg
+wwwroot\img_device\S24plus1.jpg
+wwwroot\img_device\S24plus2.jpg
+wwwroot\img_device\s24plus3.jpg
+wwwroot\img_device\s24ultra1.jpg
+wwwroot\img_device\s24ultra2.jpg
+wwwroot\img_device\s24ultra3.jpg
+wwwroot\img_device\S25fe.jpg
+wwwroot\img_device\S25fe2.jpg
+wwwroot\img_device\s25plus.jpg
+wwwroot\img_device\S25plus2.jpg
+wwwroot\img_device\S25ultra.jpg
+wwwroot\img_device\S8Plus.jpg
+wwwroot\img_device\S8plus2.jpg
+wwwroot\img_device\SWatch4(1).jpg
+wwwroot\img_device\SWatch4(2).jpg
+wwwroot\img_device\SWatch5(1).jpg
+wwwroot\img_device\SWatch5(2).jpg
+wwwroot\img_device\SWatch6.jpg
+wwwroot\img_device\SWatch7.jpg
+wwwroot\img_device\SWatch8.jpg
+wwwroot\img_device\Victius1.jpg
+wwwroot\img_device\Victius2.jpg
+wwwroot\img_device\Victius3.jpg
+wwwroot\img_device\Vostro7500(1).jpg
+wwwroot\img_device\Vostro7500(2).jpg
+wwwroot\img_device\Vostro7500(3).jpg
+wwwroot\img_device\WhatsApp Image 2025-10-08 at 2.23.38 PM.jpeg
+wwwroot\img_device\WhatsApp Image 2025-10-08 at 2.23.39 PM.jpeg
+wwwroot\img_device\WhatsApp Image 2025-10-08 at 2.23.58 PM.jpeg
+wwwroot\img_device\WhatsApp Image 2025-10-08 at 2.27.11 PM.jpeg
+wwwroot\img_device\WhatsApp Image 2025-10-08 at 2.27.45 PM (1).jpeg
+wwwroot\img_device\WhatsApp Image 2025-10-08 at 2.27.45 PM.jpeg
+wwwroot\img_device\WhatsApp Image 2025-10-08 at 2.34.10 PM.jpeg
+wwwroot\img_device\WhatsApp Image 2025-10-08 at 2.36.34 PM.jpeg
+wwwroot\img_device\WhatsApp Image 2025-10-08 at 2.38.18 PM.jpeg
+wwwroot\js\site.js
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
+wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\lib\jquery-validation\dist\additional-methods.js
+wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+wwwroot\lib\jquery-validation\LICENSE.md
+wwwroot\lib\jquery\dist\jquery.js
+wwwroot\lib\jquery\dist\jquery.min.js
+wwwroot\lib\jquery\dist\jquery.min.map
+wwwroot\lib\jquery\dist\jquery.slim.js
+wwwroot\lib\jquery\dist\jquery.slim.min.js
+wwwroot\lib\jquery\dist\jquery.slim.min.map
+wwwroot\lib\jquery\LICENSE.txt
+wwwroot\img_device\f9c990df-c827-4801-9df3-49bc415da82a.PNG
+wwwroot\img_device\746e4b8e-88d1-4627-b02b-912b377b7d8e.webp
+wwwroot\img_device\87a507cb-d403-4d91-abf2-4452f2ea91f5.jfif
+wwwroot\img_device\2025111803461291.jfif
+wwwroot\img_device\2025111803462138.jfif
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery\LICENSE.txt
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery\dist\jquery.slim.min.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery\dist\jquery.slim.min.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery\dist\jquery.slim.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery\dist\jquery.min.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery\dist\jquery.min.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery\dist\jquery.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery-validation\LICENSE.md
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery-validation\dist\jquery.validate.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery-validation\dist\additional-methods.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\js\site.js
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\favicon.ico
+C:\Users\Anyelo Rodriguez\source\repos\TechStore_Proyecto_Aplicado\TechStore\wwwroot\css\site.css
